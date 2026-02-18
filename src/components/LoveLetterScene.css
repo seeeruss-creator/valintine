@@ -1,0 +1,130 @@
+.love-letter-scene {
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.background-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.love-title {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Comic Sans MS', 'Segoe UI', cursive, sans-serif;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  color: #87CEEB;
+  text-shadow: 
+    0 0 10px rgba(135, 206, 235, 0.8),
+    0 0 20px rgba(135, 206, 235, 0.5),
+    0 0 30px rgba(135, 206, 235, 0.3);
+  z-index: 10;
+  animation: glow 2s ease-in-out infinite alternate;
+  letter-spacing: 2px;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 
+      0 0 10px rgba(135, 206, 235, 0.8),
+      0 0 20px rgba(135, 206, 235, 0.5),
+      0 0 30px rgba(135, 206, 235, 0.3);
+  }
+  to {
+    text-shadow: 
+      0 0 15px rgba(135, 206, 235, 1),
+      0 0 30px rgba(135, 206, 235, 0.8),
+      0 0 45px rgba(135, 206, 235, 0.5);
+  }
+}
+
+/* Typewriter container - centered on screen */
+.typewriter-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: 90%;
+  max-width: 800px;
+  text-align: center;
+  padding: 20px;
+}
+
+.typewriter-text {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  color: #ffffff;
+  line-height: 1.6;
+  text-shadow: 
+    0 0 20px rgba(0, 0, 0, 1),
+    0 0 40px rgba(0, 0, 0, 0.8),
+    3px 3px 6px rgba(0, 0, 0, 0.9);
+  margin: 0;
+  min-height: 3em;
+}
+
+.cursor {
+  color: #FFD700;
+  animation: blink 0.8s infinite;
+  font-weight: bold;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.music-prompt {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 215, 0, 0.2);
+  border: 2px solid rgba(255, 215, 0, 0.5);
+  border-radius: 30px;
+  padding: 0.8rem 1.5rem;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 0.9rem;
+  color: #FFD700;
+  z-index: 100;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+  50% { 
+    transform: translateX(-50%) scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .typewriter-text {
+    font-size: clamp(1rem, 3.5vw, 1.5rem);
+  }
+  
+  .love-title {
+    top: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .typewriter-text {
+    font-size: 1rem;
+  }
+}

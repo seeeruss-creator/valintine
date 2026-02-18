@@ -1,0 +1,529 @@
+.interview-scene {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 1rem;
+}
+
+/* Landing */
+.interview-landing {
+  text-align: center;
+}
+
+.interview-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 3px solid rgba(255, 215, 0, 0.3);
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.interview-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.9rem, 3vw, 1.4rem);
+  color: #ffd700;
+  margin-bottom: 1.5rem;
+  text-shadow: 2px 2px 0 #2d2d2d;
+  line-height: 1.6;
+}
+
+.interview-subtitle {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.5rem, 1.5vw, 0.7rem);
+  color: #ffb6c1;
+  margin-bottom: 2.5rem;
+  line-height: 1.8;
+}
+
+.start-interview-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.7rem, 2vw, 1rem);
+  padding: 1.2rem 2.5rem;
+  background: linear-gradient(180deg, #ffd700 0%, #ffb347 100%);
+  color: #1a1a2e;
+  border: 4px solid #fff;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 0 #b8860b;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.start-interview-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 0 #b8860b;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Questions */
+.interview-questions {
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+.question-progress {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  color: #888;
+  margin-bottom: 1.5rem;
+}
+
+.question-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 3px solid rgba(255, 215, 0, 0.4);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.question-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.6rem, 2vw, 0.9rem);
+  color: #fff;
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.option-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.5rem, 1.5vw, 0.7rem);
+  padding: 1rem 1.5rem;
+  background: rgba(255, 215, 0, 0.1);
+  color: #ffd700;
+  border: 2px solid rgba(255, 215, 0, 0.5);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  line-height: 1.6;
+}
+
+.option-btn:hover {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: #ffd700;
+  transform: translateX(10px);
+}
+
+/* Free text input */
+.freetext-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.freetext-input {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 2px solid rgba(255, 215, 0, 0.5);
+  border-radius: 8px;
+  outline: none;
+}
+
+.freetext-input:focus {
+  border-color: #ffd700;
+}
+
+.submit-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+  padding: 1rem;
+  background: linear-gradient(180deg, #ffd700 0%, #ffb347 100%);
+  color: #1a1a2e;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Response */
+.response-container {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.response-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.6rem, 2vw, 0.85rem);
+  color: #ff69b4;
+  margin-bottom: 2rem;
+  line-height: 1.8;
+  padding: 1.5rem;
+  background: rgba(255, 105, 180, 0.1);
+  border-radius: 12px;
+  border-left: 4px solid #ff69b4;
+}
+
+.next-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+  padding: 1rem 2rem;
+  background: linear-gradient(180deg, #ff69b4 0%, #ff1493 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.next-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Roblox avatars */
+.roblox-avatars {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.pixel-avatar {
+  width: 40px;
+  height: 50px;
+  border-radius: 4px;
+}
+
+.pixel-avatar.boy {
+  background: linear-gradient(180deg, #4169e1 0%, #4169e1 60%, #2d2d2d 60%);
+}
+
+.pixel-avatar.girl {
+  background: linear-gradient(180deg, #ff69b4 0%, #ff69b4 60%, #2d2d2d 60%);
+}
+
+.roblox-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  color: #888;
+}
+
+/* Phase 2 - Emotional */
+.phase2-container {
+  text-align: center;
+  cursor: pointer;
+  padding: 2rem;
+}
+
+.emotional-text {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.typewriter-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.7rem, 2.5vw, 1rem);
+  color: #ffb6c1;
+  line-height: 2;
+  min-height: 60px;
+}
+
+.click-continue {
+  display: block;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  color: #666;
+  margin-top: 2rem;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.3; }
+}
+
+/* Phase 3 - Confessions */
+.phase3-container {
+  text-align: center;
+  cursor: pointer;
+  padding: 2rem;
+  position: relative;
+}
+
+.sunflower-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.confession-text {
+  position: relative;
+  z-index: 1;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.confession-text .typewriter-text {
+  color: #ffd700;
+}
+
+/* Floating hearts */
+.floating-hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.float-heart {
+  position: absolute;
+  top: 100%;
+  font-size: 1.5rem;
+  animation: floatUp 4s ease-out forwards;
+}
+
+@keyframes floatUp {
+  to {
+    top: -10%;
+    opacity: 0;
+  }
+}
+
+/* Final Question */
+.final-question-container {
+  text-align: center;
+  position: relative;
+}
+
+.final-card {
+  background: rgba(255, 215, 0, 0.1);
+  border: 3px solid #ffd700;
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.final-question {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+  color: #ffd700;
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.final-buttons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.final-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.7rem, 2vw, 0.9rem);
+  padding: 1.2rem 2rem;
+  background: linear-gradient(180deg, #ffd700 0%, #ffb347 100%);
+  color: #1a1a2e;
+  border: 4px solid #fff;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 0 #b8860b;
+}
+
+.final-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 0 #b8860b;
+}
+
+/* Confetti */
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-heart {
+  position: absolute;
+  top: -10%;
+  font-size: 2rem;
+  animation: confettiFall 3s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    top: 110%;
+    transform: rotate(720deg);
+  }
+}
+
+/* Final Message */
+.final-message {
+  animation: fadeIn 1s ease-out;
+}
+
+.love-message {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  color: #ffd700;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+  text-shadow: 2px 2px 0 #2d2d2d;
+}
+
+.milestone {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.6rem, 2vw, 0.9rem);
+  color: #ff69b4;
+}
+
+/* Achievement Popup */
+.achievement-popup {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #2d2d5a 0%, #1a1a3a 100%);
+  border: 3px solid #ffd700;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: slideInRight 0.5s ease-out, slideOutRight 0.5s ease-out 2s forwards;
+  z-index: 100;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutRight {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+
+.achievement-icon {
+  font-size: 2rem;
+}
+
+.achievement-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.achievement-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  color: #888;
+}
+
+.achievement-name {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+  color: #ffd700;
+}
+
+/* Achievements Bar */
+.achievements-bar {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 300px;
+}
+
+.mini-achievement {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.4rem;
+  color: #888;
+  background: rgba(255, 215, 0, 0.1);
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+}
+
+/* Random Flirt */
+.random-flirt {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  color: #ff69b4;
+  background: rgba(255, 105, 180, 0.1);
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  max-width: 200px;
+  line-height: 1.6;
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .interview-card {
+    padding: 2rem 1.5rem;
+  }
+  
+  .question-card {
+    padding: 1.5rem 1rem;
+  }
+  
+  .final-buttons {
+    flex-direction: column;
+  }
+  
+  .achievement-popup {
+    top: 10px;
+    right: 10px;
+    padding: 0.8rem 1rem;
+  }
+}
